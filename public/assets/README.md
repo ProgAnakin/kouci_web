@@ -6,10 +6,10 @@ Drop real production assets here and wire them up where the TODOs point.
 
 | Asset | Suggested file | Used by | Notes |
 | --- | --- | --- | --- |
-| Logo / wordmark | `logoKouci.png` | Page favicon | Official Kouci logo. |
+| Logo / wordmark | ✅ done | `public/assets/logoKouci.png` (favicon, sidebar), `public/brand/` + `src/components/ui/Logo.tsx` (navbar, footer) | Official KC logo. |
 | Water polo ball | `ball.glb` | `src/three/WaterPoloBall.tsx` | Export from Blender as **GLB + Draco**. Load with drei's `useGLTF` (wrap in `<Suspense>`). |
 | Tactics field model | `field.glb` | `src/three/TacticsField.tsx` | Optional — the field is currently procedural. |
-| Social share image | `og.jpg` (1200×630) | `index.html` (`og:image`) | For link previews. |
+| Social share image | ✅ done | `public/og-image.jpg`, rendered from `scripts/og-template.html` | Edit the template, then `node scripts/gen-og.mjs`. |
 
 ## Texture guidance
 

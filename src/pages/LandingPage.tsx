@@ -40,7 +40,7 @@ const structuredData = [
     '@type': 'Organization',
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absoluteUrl('/og-image.jpg'),
+    logo: absoluteUrl('/brand/kouci-logo-512.png'),
     description: 'Water polo tactical and statistical analysis for coaches and analysts.',
     sameAs: SOCIAL_LINKS,
   },
@@ -91,3 +91,6 @@ export function LandingPage() {
     </>
   )
 }
+
+// Route entry for vite-react-ssg's lazy loader.
+export const Component = LandingPage

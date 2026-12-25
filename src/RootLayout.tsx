@@ -1,15 +1,19 @@
 import { LazyMotion, domAnimation } from 'motion/react'
 import { Analytics } from '@vercel/analytics/react'
 import { SpeedInsights } from '@vercel/speed-insights/react'
+import { Footer } from './components/layout/Footer'
+import { Navbar } from './components/layout/Navbar'
 import { Sidebar } from './components/layout/Sidebar'
 import { ScrollProgress } from './components/ui/ScrollProgress'
 import { ScrollToHash } from './components/ScrollToHash'
 import { PageTransition } from './components/PageTransition'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { FULL_SITE } from './lib/siteMode'
 
 /**
  * Persistent shell shared by every route: smooth scroll, progress bar, skip
- * link, locked product sidebar, and the animated page outlet. All scroll/Lenis
+ * link and the animated page outlet — framed by the navbar and footer on the
+ * full site, or by the locked sidebar during the private preview. All scroll
  * logic runs in effects, so this renders cleanly during static generation too.
  *
  * A single LazyMotion (with the lightweight `domAnimation` feature set, `strict`
@@ -32,11 +36,20 @@ export function RootLayout() {
       </a>
 
       <ScrollToHash />
-      <Sidebar />
-
-      <div className="lg:pl-48">
-        <PageTransition />
-      </div>
+      {FULL_SITE ? (
+        <>
+          <Navbar />
+          <PageTransition />
+          <Footer />
+        </>
+      ) : (
+        <>
+          <Sidebar />
+          <div className="lg:pl-48">
+            <PageTransition />
+          </div>
+        </>
+      )}
       {/* Cookieless visit + performance telemetry (only active on Vercel). */}
       <Analytics />
       <SpeedInsights />
